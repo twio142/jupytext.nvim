@@ -95,6 +95,23 @@ custom_language_formatting = {
 Setting force_ft is important to get other plugins like
 [otter.nvim](https://github.com/jmbuhr/otter.nvim) working correctly.
 
+## Events
+
+The plugin fires two `User` autocmd events:
+
+- `JupytextReadPost`: after a notebook is opened and its converted text is loaded into the buffer.
+- `JupytextWritePost`: after the buffer is written and converted back to `.ipynb`.
+
+Both pass `{ buf, ipynb, jupytext }` in `ev.data`: the buffer number, the notebook path, and the path of the converted text file.
+
+```lua
+vim.api.nvim_create_autocmd("User", {
+  pattern = "JupytextReadPost",
+  callback = function(ev)
+    print("Converted", ev.data.ipynb, "to", ev.data.jupytext)
+  end,
+})
+```
 
 ## Acknowledgements
 This plugin is a lua port of [goerz/jupytext.vim](https://www.github.com/goerz/jupytext.vim) and it wouldn't have existed without it.

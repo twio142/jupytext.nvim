@@ -35,6 +35,11 @@ local function write_to_ipynb(event, output_extension)
           post_write = "FileWritePost"
         end
         vim.api.nvim_exec_autocmds(post_write, { pattern = ipynb_filename })
+        vim.api.nvim_exec_autocmds("User", {
+          pattern = "JupytextWritePost",
+          modeline = false,
+          data = { buf = buf, ipynb = ipynb_filename, jupytext = jupytext_filename },
+        })
       end)
     end
   end)
@@ -163,6 +168,12 @@ local function read_from_ipynb(ipynb_filename)
       group = "jupytext-nvim",
       once = true,
       command = "redraw",
+    })
+
+    vim.api.nvim_exec_autocmds("User", {
+      pattern = "JupytextReadPost",
+      modeline = false,
+      data = { buf = vim.api.nvim_get_current_buf(), ipynb = ipynb_filename, jupytext = jupytext_filename },
     })
   end
 
