@@ -251,6 +251,7 @@ function M.setup(config)
   })
 
   vim.api.nvim_create_user_command("JupytextSave", M.save_jupytext, { desc = "Save Jupytext file" })
+  require("jupytext.preview").setup()
 
   -- If we are using LazyVim make sure to run the LazyFile event so that the LSP
   -- and other important plugins get going

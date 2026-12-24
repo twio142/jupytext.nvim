@@ -95,6 +95,12 @@ custom_language_formatting = {
 Setting force_ft is important to get other plugins like
 [otter.nvim](https://github.com/jmbuhr/otter.nvim) working correctly.
 
+## HTML preview
+
+`:JupytextPreview` renders the notebook with `jupyter nbconvert --to html` and opens it in your browser. Each time you write the buffer, the notebook is rendered again and the page reloads itself, keeping its scroll position. Run `:JupytextPreview` again to stop it; deleting the buffer stops it too.
+
+The page is served from a small local server on `127.0.0.1`, started inside Neovim, so no extra tools are needed beyond `nbconvert` (`pip install nbconvert`). The preview shows the saved `.ipynb`, so unsaved changes don't appear until you write.
+
 ## Events
 
 The plugin fires two `User` autocmd events:
